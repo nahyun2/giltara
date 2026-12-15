@@ -66,7 +66,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### 코드 작성에 영향을 주는 설정
 
-- 진입점: `index.html` → `src/main.tsx` → `src/App.tsx` (`StrictMode`로 렌더링). 화면 주소는 `App.tsx`의 `Routes`에서 정한다 (`/` 메인, `/course/:courseId` 코스 상세, `/course/:courseId/plan` 조건 입력, `/course/:courseId/result` 맞춤 코스, `/course/:courseId/checklist` 가기 전 확인). 가기 전 확인의 완료 체크는 localStorage(`checklist:` 키)에만 저장한다. 조건 입력의 단계와 고른 값은 주소 쿼리에 담는다 (`src/hooks/useTripConditions.ts`)
+- 진입점: `index.html` → `src/main.tsx` → `src/App.tsx` (`StrictMode`로 렌더링). 화면 주소는 `App.tsx`의 `Routes`에서 정한다 (`/` 메인, `/course/:courseId` 코스 상세, `/course/:courseId/plan` 조건 입력, `/course/:courseId/result` 맞춤 코스, `/course/:courseId/checklist` 가기 전 확인, `/course/:courseId/route` 가는 길 안내). 가기 전 확인의 완료 체크는 localStorage(`checklist:` 키)에만 저장한다. 조건 입력의 단계와 고른 값은 주소 쿼리에 담는다 (`src/hooks/useTripConditions.ts`)
 - `vercel.json`이 `/api/`를 뺀 모든 주소를 `index.html`로 보낸다. 배포에서 상세 화면 주소로 바로 들어가거나 새로고침해도 404가 나지 않게 하기 위함이다
 - tsconfig는 프로젝트 참조 구조다. `tsconfig.app.json`은 `src/`, `tsconfig.node.json`은 `vite.config.ts`, `tsconfig.api.json`은 `api/`(Vercel 서버 함수)를 담당한다. ESLint도 `api/`는 Node 전역 기준으로 검사한다.
 - 서버 함수는 Web 표준 형식(`export async function GET(request: Request): Promise<Response>`)으로 작성한다.
@@ -127,6 +127,7 @@ docs/               # 시안, 보류 중인 결정 등 프로젝트 문서
 - ODsay는 코스를 확정한 뒤, 또는 당일 경로를 조회할 때만 호출한다.
 - 한 번 받은 경로는 저장해 두고 같은 경로를 다시 호출하지 않는다.
 - 개발 중에는 실제 응답을 JSON으로 저장해 두고 그 데이터를 사용한다. 개발 중 실제 호출이 필요하면 먼저 확인을 받는다.
+- 맞춤 코스에서 나올 수 있는 대중교통 구간 24개는 2026-11-25에 한 번 받아 저장했다. 원본은 `docs/data/odsay-routes.raw.json`(구간마다 상위 3개 경로), 화면용 요약은 `src/data/transitRoutes.json`. 노선이 바뀔 수 있으니 발표·배포 전에 한 번 다시 받는다 (24회)
 
 ## 작업 규칙
 
